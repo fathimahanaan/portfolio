@@ -5,7 +5,7 @@ export const site = {
   description:
     "Hanaan is a developer and AI engineer who builds SaaS products, web apps and e-learning platforms.",
   intro:
-    "Developer and AI engineer. I build SaaS products, web apps and e-learning platforms, and I add AI to what I build.",
+    "Full-stack developer and AI enthusiast. I build scalable SaaS products, intelligent web applications and AI-powered solutions.",
   contact:
     "I'm busy building at the moment, but I do take on work, depending on how complex the project is. Please email me a few details about it.",
   email: "hanaanfh764@icloud.com",
@@ -17,8 +17,13 @@ export const site = {
 };
 
 export const about = [
-  "I'm Fathima Hanaan, a software engineer with a **First-Class** Computing Science degree from Ulster University and a year of building real products.",
-  "At Tron Digital I built secure APIs, dashboards and real-time chat with **React, Node.js, Express and MongoDB**. Give me a hard problem and I'll own it from the database to the screen.",
+  "I'm Fathima Hanaan, a software engineer based in Northern Ireland with a **First-Class Honours** degree in Computing Science from Ulster University and a year of professional development experience.",
+
+  "At **Tron Digital**, I built secure APIs, interactive dashboards and real-time applications. My technical background extends beyond software development into computer networking, cloud computing, machine learning and deep learning.",
+
+  "I'm currently building **SaaS products and AI-powered applications**, combining full-stack engineering, scalable architecture and artificial intelligence to solve real-world problems.",
+
+  "I enjoy understanding how things work at every level — from network infrastructure and databases to intelligent systems and the final user experience.",
 ];
 
 export const lists = [
