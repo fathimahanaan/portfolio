@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "./art.css";
+
+/* ---------- Colours: the hoodie colour changes these ---------- */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --card: #ffffff; --ink: #352b47; --soft: #6c6280;
+  --btn: #352b47; --btn-ink: #ffffff; --line: #352b4726;
+  --c1: #b5407a; --c2: #4b5fae; --c3: #7a5fc7; --c4: #2f7d57;
+  --accent: #4b5fae; --rose: #b5407a;
+  --sky: #d3e2fb; --blue: #9dbaf0; --mint: #d3eddd; --lav: #e2d8fa;
+  --m1: #bfd6fc; --m2: #d6e5fe; --m3: #e0e8ff; --m4: #d3f0f5;
+  --chat: #4b5fae; --chat-ink: #ffffff; --chat-tint: #e0e8ff;
+  --gutter: max(20px, calc((100vw - 980px) / 2));
+}
+[data-mood="pink"] { --m1: #ffd3e2; --m2: #ffe3ec; --m3: #fbe6f2; --m4: #f7dcf3; --accent: #b5407a; }
+[data-mood="lavender"] { --m1: #d6c8fa; --m2: #e6dcfb; --m3: #efe5fc; --m4: #dbe0fe; --accent: #7a5fc7; }
+[data-mood="green"] { --m1: #c5ecd6; --m2: #d8f1e2; --m3: #e8f6de; --m4: #d2eef0; --accent: #2f7d57; }
+[data-mood="peach"] { --m1: #ffd6ba; --m2: #ffe5d3; --m3: #fde3e0; --m4: #fff0cf; --accent: #b8552f; }
+[data-mood="butter"] { --m1: #ffeba3; --m2: #fff4c9; --m3: #feeddb; --m4: #edf5cd; --accent: #8a6500; }
+[data-mood="aqua"] { --m1: #b4e9e4; --m2: #d2f4f0; --m3: #dff2fb; --m4: #d6f0da; --accent: #1d7774; }
+[data-mood="rainbow"] { --m1: #ffd3e2; --m2: #fff4c9; --m3: #d8f1e2; --m4: #dbe0fe; --accent: #7a5fc7; }
+[data-mood="wine"] {
+  --bg: #fff6f5; --btn: #8c1238;
+  --c1: #c4133f; --c2: #8c1238; --c3: #b3126f; --c4: #b23412; --accent: #8c1238; --rose: #c4133f;
+  --sky: #ffd9d2; --mint: #ffe0cf; --lav: #fbd3e4;
+  --m1: #ffc2cc; --m2: #ffd3d8; --m3: #ffe0e4; --m4: #ffd9d2;
+  --chat: #b3123f; --chat-tint: #ffe0e4;
+}
+/* The top and bottom of the page turn dark red in the wine look. */
+[data-mood="wine"] .scene {
+  --ink: #ffffff; --soft: #ffd3dc; --accent: #ff6b93; --c1: #ff6b93; --c3: #ffb9ca; --card: #3a0a1c; --rose: #ff9db6;
+  --m1: #2b0613; --m2: #6d0d2a; --m3: #b3123f; --m4: #4a0a2e; --btn: #ffffff; --btn-ink: #8c1238;
+}
+[data-mood="wine"] .hero-scene {
+  background: radial-gradient(520px 420px at 76% 62%, #ff2e63cc, #e01a4f66 45%, transparent 75%),
+    linear-gradient(150deg, #2b0613, #6d0d2a 48%, #8f1034 74%, #4a0a2e);
+}
+[data-mood="wine"] .hero-scene h1 { text-shadow: 0 0 16px #ff2e63b0, 0 0 52px #ff2e6380; }
+
+/* ---------- Hacker mode: everything turns black and green ---------- */
+html[data-dark] {
+  color-scheme: dark;
+  --bg: #050a07; --card: #0a140e; --ink: #ecfff3; --soft: #a3bfae;
+  --btn: #2ee87a; --btn-ink: #03150a; --line: #1f4430;
+  --c1: #2ee87a; --c2: #a8ffca; --c3: #a8ffca; --c4: #2ee87a; --accent: #a8ffca; --rose: #2ee87a;
+  --m1: #0c2417; --m2: #0c2417; --m3: #0c2417; --m4: #0c2417; --lav: #0c2417;
+  --chat: #2ee87a; --chat-ink: #03150a; --chat-tint: #143021;
+}
+
+/* The same widths as the first version of the site. */
+@theme {
+  --breakpoint-sm: 521px;
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 821px;
+}
+
+@theme inline {
+  --color-page: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-rose: var(--rose);
+  --color-c1: var(--c1);
+  --color-c2: var(--c2);
+  --color-c3: var(--c3);
+  --color-c4: var(--c4);
+  --color-sky: var(--sky);
+  --color-blue: var(--blue);
+  --color-mint: var(--mint);
+  --color-lav: var(--lav);
+  --color-m1: var(--m1);
+  --color-m2: var(--m2);
+  --color-m3: var(--m3);
+  --color-m4: var(--m4);
+  --color-chat: var(--chat);
+  --color-chat-ink: var(--chat-ink);
+  --color-chat-tint: var(--chat-tint);
+  --color-neon: #2ee87a;
+  --color-mist: #a8ffca;
+  --color-night: #050a07;
+
+  --font-mono: var(--font-code), ui-monospace, Menlo, monospace;
+  --font-brush: var(--font-paint), cursive;
+  --ease-spring: cubic-bezier(0.2, 1.6, 0.4, 1);
+
+  --animate-wave: wave 5s ease-in-out infinite;
+  --animate-breathe: breathe 5s ease-in-out infinite;
+  --animate-flip: flip 0.5s ease-out;
+  --animate-sway: sway 5s ease-in-out infinite;
+  --animate-glow: glow 2.4s ease-in-out infinite;
+  --animate-sign: sign 4s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  --animate-hop: hop 1.3s ease-in-out infinite;
+  --animate-nod: nod 4s ease-in-out infinite;
+  --animate-dot: dot 1.8s ease-in-out infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-shake: shake 0.35s linear 3;
+  --animate-squash: squash 0.5s forwards;
+  --animate-glitch: glitch 4.5s steps(1) infinite;
+  --animate-scan: scan 5s linear infinite;
+  --animate-fall: fall var(--t) linear infinite;
+  --animate-rise: rise var(--t) linear infinite;
+  --animate-drift: drift calc(var(--t) * 2.4) linear infinite;
+  --animate-power-off: power-off 0.55s steps(1) both;
+  --animate-power-on: power-on 0.4s ease-out both;
+
+  @keyframes wave { 0%, 60%, 100% { transform: none } 20% { transform: translateY(-7%) } }
+  @keyframes breathe { 50% { transform: scale(1.013, 1.024) } }
+  @keyframes flip { 0% { transform: scaleX(0) translateY(-14px) } 60% { transform: scale(1.06) } }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+  @keyframes glow { 50% { filter: drop-shadow(0 6px 14px #ffd257) } }
+  @keyframes sign { 0%, 70%, 100% { transform: rotate(-4deg) } 76% { transform: rotate(5deg) scale(1.08) } 82% { transform: rotate(-7deg) scale(1.08) } 88% { transform: rotate(3deg) } }
+  @keyframes pulse-soft { 50% { transform: scale(1.05) } }
+  @keyframes hop { 50% { transform: translateY(-12px) rotate(10deg) } }
+  @keyframes nod { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+  @keyframes dot { 50% { transform: scale(0.55) } }
+  @keyframes blink { 50% { opacity: 0 } }
+  @keyframes bob { 50% { translate: 0 -6px } }
+  @keyframes shake { 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
+  @keyframes squash { 30% { transform: scale(1.35, 0.4) } 100% { transform: scale(0) rotate(200deg) } }
+  @keyframes glitch {
+    0%, 90%, 100% { transform: none; text-shadow: 3px 0 #2ee87a, -3px 0 #0a8f6a }
+    91% { transform: translateX(-6px) skewX(-8deg); text-shadow: 12px 0 #2ee87a, -9px 0 #0a8f6a }
+    93% { transform: translateX(5px); text-shadow: -10px 2px #2ee87a, 8px -2px #0a8f6a }
+    95% { transform: skewX(5deg) }
+  }
+  @keyframes scan { to { top: 110% } }
+  @keyframes fall { to { transform: translate(var(--w), 1000px) rotate(500deg) } }
+  @keyframes rise { to { transform: translate(var(--w), -1000px) } }
+  @keyframes drift { to { transform: translateX(calc(100vw + 1120px)) } }
+  @keyframes power-off { 0% { opacity: 0.75 } 14% { opacity: 0.1 } 28% { opacity: 0.9 } 42% { opacity: 0.25 } 58%, 100% { opacity: 1 } }
+  @keyframes power-on { from { opacity: 1 } to { opacity: 0 } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body { overflow-x: clip; background: var(--bg); color: var(--ink); transition: background-color 0.6s, color 0.6s; }
+  button { cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+}
+
+@utility gutter { padding-inline: var(--gutter); }
+@utility brush-tilt { transform: rotate(-7deg) skewX(-13deg); transform-origin: 0 100%; }
+
+/* "Pause the animations" button, and people who prefer less movement */
+html[data-still] *, html[data-still] *::before, html[data-still] *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding-inline: 20px; border-radius: 12px;
+  background: var(--btn); color: var(--btn-ink);
+  font-size: 15px; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s;
+  &:hover { transform: translateY(-3px); }
+  &:disabled { opacity: 0.6; }
+}
+
+@utility hack-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding-inline: 26px; background: #2ee87a; color: #03150a;
+  font-size: 17px; font-weight: 700; text-decoration: none; transition: box-shadow 0.2s;
+  &:hover { box-shadow: 0 0 34px #2ee87aa6; }
+}

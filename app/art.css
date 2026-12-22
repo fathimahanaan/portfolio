@@ -1,0 +1,33 @@
+/* Movement for the project drawings, the gift box and the bugs. */
+.gb{transform-box:fill-box;transform-origin:50% 100%;animation:gb 5s ease-in-out infinite;animation-delay:calc(var(--k)*.12s)}@keyframes gb{0%,100%{transform:scaleY(.45)}25%,85%{transform:none}}.fb{animation:fb 5s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}@keyframes fb{0%{transform:scaleX(.44)}30%,100%{transform:none}}
+.lens{animation:le 5s ease-in-out infinite}@keyframes le{0%,100%{transform:none}30%{transform:translate(104px,6px)}60%{transform:translate(196px,-10px)}}
+.scan{animation:sn 2.6s ease-in-out infinite alternate}@keyframes sn{to{transform:translateY(84px)}}
+.b1,.b2,.b3{transform-box:fill-box}.b1,.b2,.b3{transform-origin:0 100%;animation:bu 5s cubic-bezier(.2,1.6,.4,1) infinite}.b2{transform-origin:100% 100%;animation-delay:.7s}.b3{animation-delay:1.4s}@keyframes bu{0%{transform:scale(.2)}9%,92%{transform:none}100%{transform:scale(.2)}}
+.tk{animation:tk 3.2s ease-in-out infinite;animation-delay:calc(var(--k)*.18s)}@keyframes tk{0%,40%,100%{transform:none}16%{transform:translateY(-20px)}}
+.k1,.k2,.k3{transform-origin:50% 120%;animation:fa 4.4s ease-in-out infinite alternate}.k1{--r:-24deg}.k2{--r:0deg}.k3{--r:24deg}@keyframes fa{0%,15%{transform:rotate(0)}80%,100%{transform:rotate(var(--r))}}
+.bag{transform-box:fill-box;transform-origin:50% 0;animation:bg 3s ease-in-out infinite alternate}@keyframes bg{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}.it{animation:it 3s ease-in infinite;animation-delay:calc(var(--k)*1s)}@keyframes it{0%{transform:translateY(-70px);opacity:0}20%{opacity:1}62%{transform:translateY(52px);opacity:1}63%,100%{transform:translateY(52px);opacity:0}}
+.sp{transform-box:fill-box;transform-origin:center;animation:spn 6s linear infinite}@keyframes spn{50%{transform:rotate(180deg) scale(1.3)}100%{transform:rotate(360deg)}}.bb{animation:bb 6s ease-in infinite;animation-delay:calc(var(--k)*-1.2s)}@keyframes bb{to{transform:translateY(-250px) scale(1.4);opacity:0}}.up{position:relative}.up .f1{animation:ri 3.6s ease-in-out infinite}.up .f2{animation:ri 3.6s ease-in-out .6s infinite}.up .f3{animation:ri 3.6s ease-in-out 1.2s infinite}@keyframes ri{0%,12%{transform:none}55%,70%{transform:translateY(-86px) scale(.72)}100%{transform:none}}.up g{transform-box:fill-box;transform-origin:center}
+.lid{transform-box:fill-box;transform-origin:4% 100%;transition:transform .55s cubic-bezier(.3,1.5,.5,1);animation:lw 3.4s ease-in-out infinite}@keyframes lw{0%,72%,100%{transform:none}78%{transform:rotate(-5deg)}84%{transform:rotate(3deg)}90%{transform:rotate(-3deg)}}.box-open .lid{animation:none;transform:rotate(-112deg) translate(-6px,-6px)}
+.lgs{animation:wg .22s linear infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes wg{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.flap g{transform-box:fill-box;animation:fl1 .5s ease-in-out infinite alternate}.flap g:first-child{transform-origin:100% 50%}.flap g:nth-child(2){transform-origin:0 50%}@keyframes fl1{to{transform:scaleX(.35)}}
+
+/* ---------- Dream house ---------- */
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.3}}
+.aurora-a{animation:aurora 14s ease-in-out infinite alternate}.aurora-b{animation:aurora 19s ease-in-out infinite alternate-reverse}@keyframes aurora{from{transform:translate(-60px,-14px) scaleY(.85)}to{transform:translate(60px,20px) scaleY(1.15)}}
+.smoke circle{animation:smoke 6s ease-out infinite}.smoke circle:nth-child(2){animation-delay:-2s}.smoke circle:nth-child(3){animation-delay:-4s}@keyframes smoke{0%{transform:translate(0,10px);opacity:0}20%{opacity:.9}100%{transform:translate(70px,-150px);opacity:0}}
+.door{transform-origin:698px 700px;transition:transform .7s ease-in-out}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .9s ease-in-out infinite alternate}.flame-2{animation-duration:.7s;animation-delay:-.3s}.flame-3{animation-duration:.5s;animation-delay:-.2s}@keyframes flame{from{transform:scale(1,.9) skewX(-4deg)}to{transform:scale(.92,1.1) skewX(5deg)}}
+.steam-up path{animation:steam-up 3.4s ease-in-out infinite}.steam-up path:nth-child(2){animation-delay:-1.6s}@keyframes steam-up{0%{transform:translateY(12px);opacity:0}40%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.record{animation:record 3s linear infinite}@keyframes record{50%{transform:scaleX(.94)}}
+.beat{animation:beat 1s ease-in-out infinite}@keyframes beat{30%{transform:scale(1.05)}}
+@keyframes room-in{from{opacity:0;transform:scale(1.06)}}
+/* ---------- Magic playground ---------- */
+.wing{transform-origin:134px 172px;animation:wing .55s ease-in-out infinite alternate}@keyframes wing{from{transform:rotate(10deg) scaleY(1.04)}to{transform:rotate(-16deg) scaleY(.86)}}
+.peek{animation:peek 6s ease-in-out infinite}@keyframes peek{0%,55%,100%{transform:translateY(22%)}66%,84%{transform:translateY(-34%)}}
+.party{animation:party 3s ease-in infinite both}@keyframes party{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(105vh) rotate(620deg)}}
+@keyframes wobble{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes happy{40%{transform:translateY(-9%) rotate(-3deg)}}
+.launch{animation:launch 3.4s cubic-bezier(.6,0,.8,.4) forwards}@keyframes launch{12%{transform:translateX(-4px)}16%{transform:translateX(4px)}20%{transform:translate(0,0)}100%{transform:translateY(-1000px)}}
+.robot{transform-box:fill-box;transform-origin:50% 100%;animation:robot .8s ease-in-out infinite}@keyframes robot{25%{transform:rotate(-9deg) translateY(-8px)}75%{transform:rotate(9deg) translateY(-8px)}}
+.zzz{animation:zzz 3s ease-in-out infinite both}@keyframes zzz{0%{opacity:0;transform:translate(-10px,16px)}40%,70%{opacity:1}100%{opacity:0;transform:translate(24px,-46px)}}
+.dream{animation:dream 5s ease-in-out infinite alternate}@keyframes dream{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
