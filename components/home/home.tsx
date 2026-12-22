@@ -23,7 +23,7 @@ export default function Home() {
       <main>
         <About />
         <Projects />
-        <SearchDemo />
+        {/* <SearchDemo /> */}
         <BugGame />
         <SkillBox />
         <HouseCard />
