@@ -38,7 +38,7 @@ export default function Contact() {
         </button>
       </section>
       <footer className="gutter flex flex-wrap items-center justify-between gap-x-6 bg-lav py-4 font-semibold">
-        <span>Romanticising life, one line of code at a time.</span>
+        <span>A little art, a little science, a world of possibilities.</span>
         <a href="#top" className="inline-flex min-h-11 items-center underline underline-offset-5">
           Back to top
         </a>

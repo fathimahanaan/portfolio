@@ -9,6 +9,7 @@ import { moods } from "@/data/moods";
 import { site } from "@/data/site";
 import { AnimationToggle } from "@/components/motion";
 import { burst } from "@/lib/motion";
+import CodeScreen from "./code-screen";
 import World from "./world";
 
 const nav = [
@@ -131,7 +132,7 @@ export default function Hero() {
           nextMood();
           burst(e.currentTarget, 22);
         }}
-        className="relative z-[2] mx-auto -mb-1.5 mt-3.5 w-[min(440px,100%)] self-end active:scale-97 lg:mx-0 lg:mt-0 lg:w-[calc(100%+40px)]"
+        className="@container relative z-[2] mx-auto -mb-1.5 mt-14 w-[min(440px,100%)] self-end active:scale-97 lg:mx-0 lg:mt-0 lg:w-[calc(100%+40px)]"
       >
         <span key={outfit} className={`block origin-bottom ${flip ? "animate-flip" : ""}`}>
           <Image
@@ -143,6 +144,7 @@ export default function Hero() {
             className="w-full origin-bottom animate-breathe drop-shadow-[0_18px_22px_#2a1f4a4d]"
           />
         </span>
+        <CodeScreen />
       </button>
     </header>
   );

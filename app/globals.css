@@ -178,6 +178,9 @@ html :is(.animate-flip, .animate-shake, .animate-squash, .animate-power-off, .an
   &:disabled { opacity: 0.6; }
 }
 
+/* The code window in the hero: lighter code colours on the dark wine card. */
+[data-mood="wine"] .code-screen { --c2: #ffd3dc; --c4: #ffb27a; }
+
 /* ---------- "Start animation": a candy button in her hoodie colour ---------- */
 :root { --cta: #a9c4fb; --cta-edge: #4b5fae; --cta-ink: #352b47; }
 [data-mood="pink"] { --cta: #ffb8cf; --cta-edge: #c2558a; }

@@ -1,13 +1,13 @@
 export const site = {
   name: "Hanaan",
   fullName: "Fathima Hanaan",
-  title: "Software Engineer",
+  title: "Developer | Software & AI",
   description:
-    "Hanaan is a developer and AI engineer who builds SaaS products, web apps and e-learning platforms.",
+    "Fathima Hanaan is a developer based in Northern Ireland, building scalable software, SaaS products and AI-powered applications.",
   intro:
-    "Full-stack developer and AI enthusiast. I build scalable SaaS products, intelligent web applications and AI-powered solutions.",
+    "Building software, connecting systems and exploring artificial intelligence. Driven by curiosity and a love for solving complex problems.",
   contact:
-    "I'm busy building at the moment, but I do take on work, depending on how complex the project is. Please email me a few details about it.",
+    "I'm currently building and exploring new ideas, but I'm always open to interesting projects, collaborations and professional opportunities. Feel free to get in touch.",
   email: "hanaanfh764@icloud.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/fathima-hanaan-fh/" },
@@ -17,31 +17,85 @@ export const site = {
 };
 
 export const about = [
-  "I'm Fathima Hanaan, a software engineer based in Northern Ireland with a **First-Class Honours** degree in Computing Science from Ulster University and a year of professional development experience.",
+  "I'm Fathima Hanaan, a developer based in Northern Ireland with a **First-Class Honours degree in Computing Science** from Ulster University and a **Distinction in Professional Practice**.",
 
-  "At **Tron Digital**, I built secure APIs, interactive dashboards and real-time applications. My technical background extends beyond software development into computer networking, cloud computing, machine learning and deep learning.",
+  "At **Tron Digital**, I gained a year of industry experience developing secure APIs, interactive dashboards and real-time applications, contributing to the development of real-world software systems.",
 
-  "I'm currently building **SaaS products and AI-powered applications**, combining full-stack engineering, scalable architecture and artificial intelligence to solve real-world problems.",
+  "My technical background spans **software development, computer networking, cloud computing and artificial intelligence**. I'm curious about how these disciplines connect, from underlying infrastructure and data architecture to intelligent applications.",
 
-  "I enjoy understanding how things work at every level — from network infrastructure and databases to intelligent systems and the final user experience.",
+  "I'm currently building **SaaS products and AI-powered applications**, with a focus on scalable architecture, intelligent automation, security, reliability and meaningful user experiences.",
 ];
 
 export const lists = [
-  { title: "I love building", colour: "var(--c1)", icon: "heart", items: ["React and Angular apps", "Secure REST APIs", "Cloud apps on Azure", "Real-time features"] },
-  { title: "I'm curious about", colour: "var(--c3)", icon: "bulb", items: ["Machine learning", "Deep learning", "How LLMs really work", "Networking"] },
-  { title: "I'm happy when", colour: "var(--c4)", icon: "skate", items: ["Gaming", "Building apps", "Cooking", "Styling", "Skateboarding", "Travelling"] },
+  {
+    title: "Things I build",
+    colour: "var(--c1)",
+    icon: "heart",
+    items: [
+      "Scalable web applications",
+      "SaaS products",
+      "AI-powered applications",
+      "Secure APIs and backend systems",
+      "Cloud-native applications",
+      "Real-time solutions",
+    ],
+  },
+  {
+    title: "Things I geek out over",
+    colour: "var(--c3)",
+    icon: "bulb",
+    items: [
+      "Artificial intelligence, Machine learning and deep learning",
+      "AI agents and automation",
+      "System design and architecture",
+      "Networking and cybersecurity",
+      "Cloud and distributed systems",
+      "Sustainable computing",
+    ],
+  },
+  {
+    title: "Life beyond code",
+    colour: "var(--c4)",
+    icon: "skate",
+    items: [
+      "Gaming",
+      "Cooking",
+      "Fashion and styling",
+      "Skateboarding",
+      "Travelling",
+      "Exploring creative ideas",
+    ],
+  },
 ] as const;
 
 export const story = [
-  { when: "2026 to now", what: "Software Engineer, building an AI digital marketing platform" },
-  { when: "2024 to 2025", what: "Full Stack Software Developer at Tron Digital, Kerala" },
-  { when: "2022 to 2026", what: "BSc (Hons) Computing Science at Ulster University, First Class, with a Distinction in Professional Practice" },
-  { when: "Final year", what: "**Research dissertation:** a carbon emission tracker with prediction, built with the MERN stack" },
+  {
+    when: "2026 to Present",
+    what: "Developing an AI-powered digital marketing SaaS platform, combining software architecture, artificial intelligence and intelligent automation",
+  },
+  {
+    when: "2024 to 2025",
+    what: "Full Stack Software Developer at Tron Digital, gaining a year of industry experience",
+  },
+  {
+    when: "2022 to 2026",
+    what: "BSc (Hons) Computing Science at Ulster University, awarded First-Class Honours (70%) and a Distinction in Professional Practice",
+  },
+  {
+    when: "Final Year Research",
+    what: "**Research dissertation:** A carbon emissions tracking and prediction platform built using the MERN stack",
+  },
 ];
 
 export const numbers = [
-  { value: "1st", label: "Class Honours, Computing Science, Ulster University" },
-  { value: "12", label: "projects, from client work to AI" },
-  { value: "88%", label: "accuracy on my food photo classifier, up from 39%" },
-  { value: "13,500", label: "recipes you can search in my Recipe App" },
+  {
+    value: "1st",
+    label: "Class Honours in Computing Science",
+  },
+ 
+  {
+    value: "88%",
+    label: "Food image classification accuracy, improved from 39%",
+  },
+ 
 ];
