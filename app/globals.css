@@ -149,11 +149,23 @@ html[data-dark] {
 @utility gutter { padding-inline: var(--gutter); }
 @utility brush-tilt { transform: rotate(-7deg) skewX(-13deg); transform-origin: 0 100%; }
 
-/* "Pause the animations" button, and people who prefer less movement */
-html[data-still] *, html[data-still] *::before, html[data-still] *::after { animation-play-state: paused !important; }
+/* ---------- Animation on demand ----------
+   Every looping animation holds still on one frame until the visitor presses "Start animation".
+   <html data-animate> is only set while they are on, the tab is visible and motion is allowed.
+   Blocks that are off screen get data-offscreen, so their animations pause too. */
+html:not([data-animate]) *, html:not([data-animate]) *::before, html:not([data-animate]) *::after,
+[data-offscreen], [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+/* Short replies to a tap (a new hoodie, a room, the rocket) still play to the end, so nothing gets stuck half way. */
+html :is(.animate-flip, .animate-shake, .animate-squash, .animate-power-off, .animate-power-on, .launch, [class*="room-in"]) {
+  animation-play-state: running !important;
+}
+/* People who prefer less movement: everything stays still, and taps jump straight to the end. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { transition: none !important; }
+  html :is(.animate-flip, .animate-shake, .animate-squash, .animate-power-off, .animate-power-on, .launch, [class*="room-in"]) { animation: none !important; }
 }
 
 @utility btn {
@@ -164,6 +176,54 @@ html[data-still] *, html[data-still] *::before, html[data-still] *::after { anim
   transition: transform 0.2s;
   &:hover { transform: translateY(-3px); }
   &:disabled { opacity: 0.6; }
+}
+
+/* ---------- "Start animation": a candy button in her hoodie colour ---------- */
+:root { --cta: #a9c4fb; --cta-edge: #4b5fae; --cta-ink: #352b47; }
+[data-mood="pink"] { --cta: #ffb8cf; --cta-edge: #c2558a; }
+[data-mood="lavender"] { --cta: #cdb9fb; --cta-edge: #7a5fc7; }
+[data-mood="green"] { --cta: #aee4c4; --cta-edge: #3f8f66; }
+[data-mood="peach"] { --cta: #ffc6a1; --cta-edge: #c8683f; }
+[data-mood="butter"] { --cta: #ffe07a; --cta-edge: #b08a12; }
+[data-mood="aqua"] { --cta: #9fe3dc; --cta-edge: #2a8a85; }
+[data-mood="rainbow"] { --cta: #ffd6e4; --cta-edge: #7a5fc7; }
+[data-mood="wine"] { --cta: #ff3d66; --cta-edge: #23040f; --cta-ink: #ffffff; }
+
+.cta {
+  position: relative; display: inline-flex; align-items: center; gap: 9px;
+  min-height: 46px; padding: 0 18px 0 6px; border: 3px solid #fff; border-radius: 999px;
+  background-color: var(--cta); color: var(--cta-ink);
+  font-size: 16px; font-weight: 700;
+  box-shadow: inset 0 -4px 0 #00000012, 0 4px 0 var(--cta-edge), 0 10px 18px color-mix(in srgb, var(--cta-edge) 35%, transparent);
+  transition: background-color 0.5s, box-shadow 0.5s, color 0.5s, translate 0.15s;
+}
+/* The shine on top, like a sweet. */
+.cta::before {
+  content: ""; position: absolute; top: 4px; left: 42px; right: 16px; height: 6px;
+  border-radius: 999px; background: #ffffffa6; pointer-events: none;
+}
+.cta:hover { translate: 0 -2px; }
+.cta:active { translate: 0 3px; box-shadow: inset 0 -4px 0 #00000012, 0 1px 0 var(--cta-edge); }
+[data-mood="rainbow"] .cta { background-image: linear-gradient(100deg, #ffc2d6, #ffe48a, #aee4c4, #a9c4fb, #cdb9fb); }
+[data-mood="wine"] .cta {
+  background-image: linear-gradient(#ff4a6f, #e0164a);
+  box-shadow: inset 0 -4px 0 #00000026, 0 4px 0 var(--cta-edge), 0 0 24px #ff2e6399;
+}
+[data-mood="wine"] .cta::before { background: #ffffff59; }
+/* Small phones: a touch smaller, so "See my projects" still fits beside it. */
+@media (max-width: 379px) {
+  .cta { gap: 8px; padding-right: 15px; font-size: 15px; }
+}
+/* The round play badge. */
+.cta-dot {
+  display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 999px;
+  background: #fff; color: var(--cta-edge); box-shadow: 0 2px 0 color-mix(in srgb, var(--cta-edge) 30%, transparent);
+  transition: color 0.5s;
+}
+/* A little sparkle on the corner. */
+.cta-star {
+  position: absolute; top: -10px; right: -7px; width: 19px; rotate: 12deg;
+  fill: #fff; stroke: var(--cta-edge); stroke-width: 1.6; stroke-linejoin: round;
 }
 
 @utility hack-btn {

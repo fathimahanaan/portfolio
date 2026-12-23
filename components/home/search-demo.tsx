@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DatabaseArt } from "@/components/ui/drawings";
-import { isPaused, prefersCalm, tick } from "@/lib/motion";
-import { useGame } from "./game";
+import { useSite } from "@/components/site-provider";
+import { prefersCalm, tick } from "@/lib/motion";
 
 const word = "chocolate";
 const results = ["Chocolate cake", "Hot chocolate", "Chocolate mousse"];
@@ -11,7 +11,7 @@ const checks = ["Check the login token", "Check the user's role", "Validate the 
 
 /** A small show of what happens between a click and an answer. */
 export default function SearchDemo() {
-  const { finish } = useGame();
+  const { moving } = useSite();
   const [step, setStep] = useState({ active: -1, caption: "Done. The matches are back on screen." });
   const [typed, setTyped] = useState(word);
   const [waiting, setWaiting] = useState(false);
@@ -44,7 +44,7 @@ export default function SearchDemo() {
       let last = performance.now();
       const frame = (now: number) => {
         if (!alive.current) return resolve();
-        if (!isPaused()) passed += now - last;
+        if (!document.hidden) passed += now - last;
         last = now;
         const k = Math.min(passed / ms, 1);
         const s = k * k * (3 - 2 * k);
@@ -61,7 +61,7 @@ export default function SearchDemo() {
 
   const send = useCallback(async () => {
     if (busy.current) return;
-    if (prefersCalm()) return finish(2);
+    if (prefersCalm()) return;
     busy.current = true;
     setRunning(true);
     setWaiting(true);
@@ -89,12 +89,11 @@ export default function SearchDemo() {
     setStep((s) => ({ ...s, active: -1 }));
     setRunning(false);
     busy.current = false;
-    finish(2);
-  }, [finish, travel]);
+  }, [travel]);
 
-  // Plays by itself the first time it is on screen.
+  // Plays by itself the first time it is on screen, if animations are on.
   useEffect(() => {
-    if (!lane.current || autoplayed.current) return;
+    if (!moving || !lane.current || autoplayed.current) return;
     const watcher = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting || autoplayed.current) return;
@@ -105,7 +104,7 @@ export default function SearchDemo() {
     );
     watcher.observe(lane.current);
     return () => watcher.disconnect();
-  }, [send]);
+  }, [send, moving]);
 
   const card = (index: number) =>
     `relative z-[1] rounded-[26px] bg-card p-5 transition duration-300 ease-spring md:min-h-[250px] ${

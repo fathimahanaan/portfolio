@@ -1,33 +1,35 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSite } from "@/components/site-provider";
 import { LampArt } from "@/components/ui/drawings";
 import { moods } from "@/data/moods";
 import { site } from "@/data/site";
+import { AnimationToggle } from "@/components/motion";
 import { burst } from "@/lib/motion";
-import { useGame } from "./game";
 import World from "./world";
 
 const nav = [
   ["About", "#about"],
   ["Projects", "#projects"],
-  ["Play", "#play"],
   ["Skills", "#skills"],
   ["Contact", "#contact"],
 ];
 
 export default function Hero() {
-  const { mood, outfit, bubble, setMood, nextMood, toggleLights, say } = useSite();
-  const game = useGame();
+  const { mood, outfit, bubble, setMood, nextMood, toggleLights, warmOutfits, say } = useSite();
   const girl = useRef<HTMLButtonElement>(null);
+  // She only flips when her hoodie changes, not when the page first loads.
+  const [firstOutfit] = useState(outfit);
+  const [flip, setFlip] = useState(false);
+  if (!flip && outfit !== firstOutfit) setFlip(true);
 
   // A little secret, whispered once.
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (!document.documentElement.hasAttribute("data-playing")) say("Don't touch that lamp!");
+      say("Don't touch that lamp!");
     }, 5000);
     return () => clearTimeout(timer);
   }, [say]);
@@ -63,24 +65,18 @@ export default function Hero() {
         </p>
         <p className="max-w-[44ch] text-[17px]">{site.intro}</p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-5">
-          <button
-            type="button"
-            onClick={(e) => {
-              burst(e.currentTarget, 26);
-              game.start();
-            }}
-            className="inline-flex min-h-[62px] animate-pulse-soft items-center gap-3.5 rounded-2xl border-4 border-[#352b47] bg-[#ffd769] px-8 text-[22px] font-bold text-[#352b47] shadow-[0_8px_0_#352b47,0_20px_26px_#2a1f4a45] hover:bg-[#ffe08a] active:translate-y-1.5 active:shadow-[0_2px_0_#352b47] in-data-[mood=wine]:border-white in-data-[mood=wine]:bg-linear-to-b in-data-[mood=wine]:from-[#ff4a6f] in-data-[mood=wine]:to-[#e0164a] in-data-[mood=wine]:text-white in-data-[mood=wine]:shadow-[0_8px_0_#23040f,0_0_34px_#ff2e6399]"
-          >
-            <span aria-hidden="true" className="border-y-10 border-l-16 border-y-transparent border-l-current" />
-            {game.playing ? "Start again" : "Start now"}
-          </button>
-          <a href="#projects" className="inline-flex min-h-11 items-center underline underline-offset-5 hover:text-rose">
-            Skip to my projects
+        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3 min-[380px]:gap-x-5 sm:gap-x-6">
+          <AnimationToggle
+            icon
+            sparkle
+            className="cta animate-pulse-soft"
+          />
+          <a href="#projects" className="inline-flex min-h-11 items-center font-medium underline decoration-(--cta-edge) decoration-2 underline-offset-6 transition-colors hover:text-rose in-data-[mood=wine]:decoration-current">
+            See my projects
           </a>
         </div>
 
-        <div role="group" aria-label="Change her hoodie and the page colour" className="mt-5">
+        <div role="group" aria-label="Change her hoodie and the page colour" className="mt-5" onPointerEnter={warmOutfits} onFocus={warmOutfits}>
           <b className="block font-medium">Pick her hoodie</b>
           <div className="-ml-2 flex flex-wrap">
             {moods.map((m) => (
@@ -93,10 +89,10 @@ export default function Hero() {
                   setMood(m.id);
                   burst(girl.current, 16);
                 }}
-                className="group grid h-11 w-[38px] place-items-center sm:w-[42px]"
+                className="group grid h-11 w-[31px] place-items-center min-[340px]:w-[35px] min-[380px]:w-[38px] sm:w-[42px]"
               >
                 <span
-                  className="size-[30px] rounded-full border-3 border-white transition-transform duration-300 ease-spring group-hover:scale-130 group-aria-pressed:scale-130"
+                  className="size-[26px] rounded-full border-3 min-[340px]:size-[30px] border-white transition-transform duration-300 ease-spring group-hover:scale-130 group-aria-pressed:scale-130"
                   style={{ background: m.swatch }}
                 />
               </button>
@@ -129,13 +125,15 @@ export default function Hero() {
       <button
         ref={girl}
         type="button"
+        onPointerEnter={warmOutfits}
+        onFocus={warmOutfits}
         onClick={(e) => {
           nextMood();
           burst(e.currentTarget, 22);
         }}
         className="relative z-[2] mx-auto -mb-1.5 mt-3.5 w-[min(440px,100%)] self-end active:scale-97 lg:mx-0 lg:mt-0 lg:w-[calc(100%+40px)]"
       >
-        <span key={outfit} className="block origin-bottom animate-flip">
+        <span key={outfit} className={`block origin-bottom ${flip ? "animate-flip" : ""}`}>
           <Image
             src={`/images/girl-${outfit}.webp`}
             alt="Anime girl in a hoodie working on a laptop, with a coffee, books and a moon. Tap her to change her hoodie"

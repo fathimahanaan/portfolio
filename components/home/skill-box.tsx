@@ -6,14 +6,12 @@ import Link from "next/link";
 import { skills } from "@/data/skills";
 import { BoxArt } from "@/components/ui/drawings";
 import { burst } from "@/lib/motion";
-import { useGame } from "./game";
 
 const tints = ["#fde3ec", "#ffe9dc", "#fff4d0", "#def3e6", "#daf3f0", "#dfeafd", "#ebe3fc"];
 const rowHeight = 110;
 
 /** A gift box. Open it and every skill flies out as a link to its own page. */
 export default function SkillBox() {
-  const { finish } = useGame();
   const [open, setOpen] = useState(false);
   const [width, setWidth] = useState(980);
   const stage = useRef<HTMLDivElement>(null);
@@ -35,7 +33,6 @@ export default function SkillBox() {
     setOpen(!open);
     if (!open) {
       burst(box.current, 22);
-      finish(4);
     }
   };
 

@@ -63,7 +63,7 @@ function Sky() {
         <svg
           key={cloud.seed}
           viewBox="0 0 400 200"
-          className="absolute -left-[560px] will-change-transform animate-[drift_linear_infinite]"
+          className="absolute -left-[560px] animate-[drift_linear_infinite] in-data-animate:will-change-transform"
           style={{ top: `${cloud.top}%`, width: cloud.width, opacity: cloud.opacity, animationDuration: `${cloud.time}s`, animationDelay: `${(-cloud.time * cloud.start) / 100}s` }}
         >
           <defs>

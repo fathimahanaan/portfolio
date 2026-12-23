@@ -37,6 +37,39 @@ const art: Record<string, { background: string; drawing: JSX.Element }> = {
       </svg>
     ),
   },
+  konikkara: {
+    background: "#f8e6cf",
+    drawing: (
+      <svg viewBox="0 0 400 290" aria-hidden="true">
+      <g transform="translate(112 72)"><path className="sp" d="M0-14c1 8 6 13 14 14-8 1-13 6-14 14-1-8-6-13-14-14 8-1 13-6 14-14Z" fill="#fff" stroke="#352b47" strokeWidth="3" strokeLinejoin="round"/></g>
+      <g transform="translate(300 64)"><path className="sp" style={{ animationDelay: "-2s" }} d="M0-10c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z" fill="#ffd769" stroke="#352b47" strokeWidth="3" strokeLinejoin="round"/></g>
+      <g transform="translate(336 142)"><path className="sp" style={{ animationDelay: "-4s" }} d="M0-8c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" fill="#fff" stroke="#352b47" strokeWidth="2.5" strokeLinejoin="round"/></g>
+      {/* the stand */}
+      <ellipse cx="200" cy="266" rx="58" ry="11" fill="#352b4722"/>
+      <path d="M194 214h12v44h-12Z" fill="#c9a27a"/>
+      <path d="M150 260h100" stroke="#352b47" strokeWidth="8" strokeLinecap="round"/>
+      <path d="M182 58h36v62q60 10 66 94H116q6-84 66-94Z" fill="#fffaf3" stroke="#352b47" strokeWidth="6" strokeLinejoin="round"/>
+      <ellipse cx="200" cy="58" rx="18" ry="6" fill="#f0e2d0" stroke="#352b47" strokeWidth="5"/>
+      {/* the gold necklace */}
+      <path d="M172 116q28 56 56 0" fill="none" stroke="#d99a2b" strokeWidth="9" strokeDasharray="0 11" strokeLinecap="round"/>
+      <path d="M180 122q20 36 40 0" fill="none" stroke="#f2c25a" strokeWidth="7" strokeDasharray="0 9" strokeLinecap="round"/>
+      <g className="bag">
+      <path d="M200 156v8" stroke="#d99a2b" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M200 164l15 18-15 24-15-24Z" fill="#f3a9c2" stroke="#352b47" strokeWidth="4" strokeLinejoin="round"/>
+      <path d="M200 164v42M185 182h30" stroke="#fff" strokeWidth="2" opacity=".7"/>
+      </g>
+      {/* a ring */}
+      <circle cx="82" cy="236" r="24" fill="none" stroke="#352b47" strokeWidth="14"/>
+      <circle cx="82" cy="236" r="24" fill="none" stroke="#f2c25a" strokeWidth="8"/>
+      <path d="M68 206l14-16 14 16-14 12Z" fill="#9dbaf0" stroke="#352b47" strokeWidth="4" strokeLinejoin="round"/>
+      {/* bangles */}
+      <ellipse cx="318" cy="246" rx="42" ry="13" fill="none" stroke="#352b47" strokeWidth="13"/>
+      <ellipse cx="318" cy="246" rx="42" ry="13" fill="none" stroke="#d99a2b" strokeWidth="7"/>
+      <ellipse cx="318" cy="228" rx="42" ry="13" fill="none" stroke="#352b47" strokeWidth="13"/>
+      <ellipse cx="318" cy="228" rx="42" ry="13" fill="none" stroke="#f2c25a" strokeWidth="7"/>
+      </svg>
+    ),
+  },
   marketing: {
     background: "#e2d8fa",
     drawing: (

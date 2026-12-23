@@ -9,41 +9,43 @@ import { LampArt } from "@/components/ui/drawings";
 import { projects } from "@/data/projects";
 import { numbers, site } from "@/data/site";
 import { skillGroups, skills } from "@/data/skills";
-import { isPaused, prefersCalm } from "@/lib/motion";
+import { AnimationToggle, useMotion } from "@/components/motion";
 import HackDialog, { type HackHandle } from "./hack-dialog";
 import Rain from "./rain";
 import Terminal from "./terminal";
 import { Window } from "./window";
 
-const jobs = ["Software Engineer", "Full stack developer", "AI engineer", "Night coder"];
+const jobs = ["Software Engineer", "Full stack developer", "AI engineer"];
 
-/** Types a job title, deletes it, then types the next one. */
-function useTypedJobs() {
+/** Types a job title, deletes it, then types the next one, while animations run. */
+function useTypedJobs(run: boolean) {
   const [text, setText] = useState(jobs[0]);
+  const job = useRef(0);
   useEffect(() => {
-    if (prefersCalm()) return;
-    let job = 0;
-    let length = jobs[0].length;
+    if (!run) return;
+    let length = jobs[job.current].length;
     let deleting = true;
     let timer: ReturnType<typeof setTimeout>;
     const step = () => {
       let pause = deleting ? 35 : 75;
-      if (!isPaused()) {
-        length += deleting ? -1 : 1;
-        setText(jobs[job].slice(0, length));
-        if (deleting && length === 0) {
-          deleting = false;
-          job = (job + 1) % jobs.length;
-        } else if (!deleting && length === jobs[job].length) {
-          deleting = true;
-          pause = 2200;
-        }
+      length += deleting ? -1 : 1;
+      setText(jobs[job.current].slice(0, length));
+      if (deleting && length === 0) {
+        deleting = false;
+        job.current = (job.current + 1) % jobs.length;
+      } else if (!deleting && length === jobs[job.current].length) {
+        deleting = true;
+        pause = 2200;
       }
       timer = setTimeout(step, pause);
     };
     timer = setTimeout(step, 2500);
-    return () => clearTimeout(timer);
-  }, []);
+    return () => {
+      clearTimeout(timer);
+      // Stopped: show the whole title, never half a word.
+      setText(jobs[job.current]);
+    };
+  }, [run]);
   return text;
 }
 
@@ -52,7 +54,8 @@ const pad = "px-[max(20px,calc((100vw-1120px)/2))]";
 
 export default function HackerHome() {
   const { toggleLights } = useSite();
-  const job = useTypedJobs();
+  const typing = useRef<HTMLParagraphElement>(null);
+  const job = useTypedJobs(useMotion(typing));
   const hack = useRef<HackHandle>(null);
   const openHack = () => hack.current?.open();
 
@@ -82,15 +85,18 @@ export default function HackerHome() {
           <h1 className="-ml-[0.05em] animate-glitch whitespace-nowrap text-[22.5vw] font-bold leading-[0.95] tracking-[-0.075em] text-white [text-shadow:3px_0_#2ee87a,-3px_0_#0a8f6a] sm:text-[clamp(72px,11.5vw,148px)]">
             {site.name}
           </h1>
-          <p className="mb-4 mt-3.5 min-h-[1.65em] text-[clamp(20px,2.4vw,27px)] font-bold text-mist">
+          <p ref={typing} className="mb-4 mt-3.5 min-h-[1.65em] text-[clamp(20px,2.4vw,27px)] font-bold text-mist">
             <span className="sr-only">{site.title}</span>
             <span aria-hidden="true">{job}</span>
             <span aria-hidden="true" className="ml-1.5 inline-block h-[1em] w-[0.55em] animate-blink bg-mist align-[-0.12em]" />
           </p>
           <p className="max-w-[42ch] text-[19px]">{site.intro}</p>
-          <button type="button" onClick={openHack} className="hack-btn mt-7">
-            Hack my site
-          </button>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="button" onClick={openHack} className="hack-btn">
+              Hack my site
+            </button>
+            <AnimationToggle className="inline-flex min-h-11 items-center text-soft underline underline-offset-5 hover:text-mist" />
+          </div>
         </div>
 
         <Window title="hanaan.exe" status="running" className="relative max-w-[460px] lg:max-w-none">
@@ -172,7 +178,7 @@ export default function HackerHome() {
             <h2 className={heading}>Get in touch</h2>
             <p className="mb-5 mt-4 max-w-[46ch]">{site.contact}</p>
             <div className="flex flex-wrap items-center gap-4">
-              <a href={`mailto:${site.email}`} className="break-words text-[clamp(18px,2.6vw,28px)] font-bold text-mist underline underline-offset-5">
+              <a href={`mailto:${site.email}`} className="break-words py-2.5 text-[clamp(18px,2.6vw,28px)] font-bold text-mist underline underline-offset-5">
                 {site.email}
               </a>
               <CopyEmail />

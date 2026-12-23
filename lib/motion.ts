@@ -1,14 +1,18 @@
 export const prefersCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-export const isPaused = () => document.documentElement.hasAttribute("data-still");
+/**
+ * Decorative animations are off until the visitor presses "Start animation".
+ * <html data-animate> is only there while they are on, the tab is visible and motion is allowed.
+ */
+export const isPaused = () => !document.documentElement.hasAttribute("data-animate");
 export const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-/** Waits like a timer, but stops counting while the animations are paused. */
+/** Waits like a timer, but stops counting while the tab is hidden. */
 export const tick = (ms: number) =>
   new Promise<void>((resolve) => {
     let passed = 0;
     let last = performance.now();
     const frame = (now: number) => {
-      if (!isPaused()) passed += now - last;
+      if (!document.hidden) passed += now - last;
       last = now;
       if (passed >= ms) resolve();
       else requestAnimationFrame(frame);
@@ -22,7 +26,7 @@ const colours = ["#b5407a", "#4b5fae", "#7a5fc7", "#3f8f66"];
 /** Throws little code symbols out of an element. */
 export function burst(element: HTMLElement | null, amount: number) {
   const stage = element?.closest<HTMLElement>("header, section");
-  if (!element || !stage || prefersCalm()) return;
+  if (!element || !stage || isPaused()) return;
   const a = stage.getBoundingClientRect();
   const b = element.getBoundingClientRect();
   for (let i = 0; i < amount; i++) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isPaused, prefersCalm } from "@/lib/motion";
+import { useMotion } from "@/components/motion";
 import type { SkyId } from "./skies";
 
 type Bit = { x: number; y: number; z: number; sway: number };
@@ -9,7 +9,10 @@ type Bit = { x: number; y: number; z: number; sway: number };
 /** Snow, rain, sunny dust or floating lights, drawn on a canvas. */
 export default function Weather({ kind, width, height, amount = 1 }: { kind: SkyId; width: number; height: number; amount?: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const draw = useRef<(time: number, step: number) => void>(undefined);
+  const run = useMotion(canvas);
 
+  // Places the bits and draws one still frame. Nothing else runs until animations start.
   useEffect(() => {
     const pen = canvas.current?.getContext("2d");
     if (!pen) return;
@@ -21,7 +24,7 @@ export default function Weather({ kind, width, height, amount = 1 }: { kind: Sky
       sway: Math.random() * 6.28,
     }));
 
-    const draw = (time: number, step: number) => {
+    const paint = (time: number, step: number) => {
       pen.clearRect(0, 0, width, height);
       for (const bit of bits) {
         if (kind === "rain") {
@@ -60,18 +63,23 @@ export default function Weather({ kind, width, height, amount = 1 }: { kind: Sky
       }
     };
 
-    if (prefersCalm()) return draw(0, 0);
+    paint(0, 0);
+    draw.current = paint;
+  }, [kind, width, height, amount]);
+
+  // The moving weather, only while animations run and the canvas is on screen.
+  useEffect(() => {
+    if (!run) return;
     let frame = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const step = Math.min(0.05, (now - last) / 1000);
+      draw.current?.(now, Math.min(0.05, (now - last) / 1000));
       last = now;
-      if (!isPaused()) draw(now, step);
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [kind, width, height, amount]);
+  }, [run]);
 
   return <canvas ref={canvas} width={width} height={height} aria-hidden="true" className="pointer-events-none absolute left-0 top-0" />;
 }

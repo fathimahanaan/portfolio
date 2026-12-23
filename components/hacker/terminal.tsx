@@ -12,7 +12,7 @@ type Line = { text: string; typed?: boolean; href?: string };
 const start: Line[] = [
   { text: "Welcome, stranger. Type help to start." },
   { text: "$ whoami", typed: true },
-  { text: "Fathima Hanaan. Developer, AI engineer, night coder." },
+  { text: "Fathima Hanaan. Developer and AI engineer." },
 ];
 const chips = ["whoami", "projects", "contact", "coffee", "sudo", "lights"];
 
@@ -28,7 +28,7 @@ export default function Terminal({ onHack }: { onHack: () => void }) {
   }, [lines]);
 
   const commands: Record<string, () => Line[] | void> = {
-    help: () => [{ text: "whoami, about, projects, skills, house, games, contact, coffee, sudo, hack, lights, clear" }],
+    help: () => [{ text: "whoami, about, projects, skills, house, contact, coffee, sudo, hack, lights, clear" }],
     whoami: () => [start[2]],
     about: () => [
       { text: "A year building full stack apps at Tron Digital with React, Node.js, Express and MongoDB. My final-year dissertation was a carbon emission tracker with prediction, built in MERN. Now building an AI digital marketing platform." },
@@ -39,7 +39,6 @@ export default function Terminal({ onHack }: { onHack: () => void }) {
       { text: "JavaScript, TypeScript, Python, Java, React, Angular, Next.js, Node.js, MongoDB, Azure, and some Wireshark and Kali Linux." },
       { text: "See them all", href: "/skills" },
     ],
-    games: () => [{ text: "Play magic games", href: "/house/play" }],
     house: () => [{ text: "Visit the dream house", href: "/house" }],
     contact: () => [{ text: site.email, href: `mailto:${site.email}` }],
     coffee: () => [{ text: "Error 418: the coffee is all gone." }],

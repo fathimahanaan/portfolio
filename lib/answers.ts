@@ -15,6 +15,7 @@ export const starters: Action[] = [
 
 const aboutProject: Record<string, { words: string[]; text: string }> = {
   hea: { words: ["hea", "boutique", "pink bubbles"], text: "Hea by Pink Bubbles is a live website for a real fashion boutique. Hanaan built the front end and put it online." },
+  konikkara: { words: ["konikkara", "jewellery", "jewelry", "jewel", "gold", "dubai", "uae"], text: "Konikkara Jewellery UAE is a live website for a Kerala jewellery company in Dubai. Hanaan built it in React for a Tron Digital client, with a contact form that sends messages straight to WhatsApp." },
   marketing: { words: ["marketing", "saas"], text: "It is a platform that helps small business owners manage their marketing with AI. Hanaan works on the front end, back end, database and AI connections. It is still in development." },
   carbon: { words: ["carbon", "dissertation", "emission", "emissions", "final year", "research"], text: "Her final-year research dissertation, built with the MERN stack. It works out your carbon footprint from travel, food and energy, then predicts the next 7 days with linear regression." },
   cloud: { words: ["cloud platform", "multimedia"], text: "A full stack app on Microsoft Azure where people can upload, store and share media securely." },
@@ -51,7 +52,7 @@ const topics: Topic[] = [
   {
     words: ["project", "projects", "built", "build", "builds", "portfolio", "work"],
     answer: {
-      text: "She has eleven projects here, including a live boutique website, an AI marketing platform and her dissertation, a carbon emission tracker with prediction.",
+      text: "She has twelve projects here, including live websites for a boutique and a jewellery company, an AI marketing platform and her dissertation, a carbon emission tracker with prediction.",
       actions: [{ label: "All her projects", href: "/projects/" }, { label: "Her dissertation", href: "/projects/carbon/" }],
     },
   },

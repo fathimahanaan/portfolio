@@ -76,11 +76,11 @@ export function ProjectCards({ projects }: { projects: Project[] }) {
         <Link
           key={project.id}
           href={`/projects/${project.id}`}
-          className="grid grid-cols-[92px_minmax(0,1fr)] items-center gap-4 rounded-[20px] border border-line bg-card p-3.5 text-[15px] leading-normal transition hover:-translate-y-0.5 hover:border-accent md:grid-cols-[130px_minmax(0,1fr)]"
+          className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-3.5 rounded-[20px] border border-line bg-card p-3.5 text-[15px] leading-normal transition hover:-translate-y-0.5 hover:border-accent min-[480px]:grid-cols-[92px_minmax(0,1fr)] min-[480px]:items-center min-[480px]:gap-4 md:grid-cols-[130px_minmax(0,1fr)]"
         >
-          <ProjectPicture id={project.id} className="rounded-[14px] p-2 [&_svg]:h-[62px] md:[&_svg]:h-[84px]" />
+          <ProjectPicture id={project.id} className="mt-1 rounded-[14px] p-1.5 [&_svg]:h-[50px] min-[480px]:mt-0 min-[480px]:p-2 min-[480px]:[&_svg]:h-[62px] md:[&_svg]:h-[84px]" />
           <span>
-            <b className="block text-lg text-accent">{project.name}</b>
+            <b className="mb-0.5 block text-[17px] leading-snug text-accent min-[480px]:mb-0 min-[480px]:text-lg min-[480px]:leading-normal">{project.name}</b>
             <span className="text-soft">{project.summary}</span>
           </span>
         </Link>

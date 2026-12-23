@@ -41,7 +41,7 @@ export const story = [
 
 export const numbers = [
   { value: "1st", label: "Class Honours, Computing Science, Ulster University" },
-  { value: "11", label: "projects, from client work to AI" },
+  { value: "12", label: "projects, from client work to AI" },
   { value: "88%", label: "accuracy on my food photo classifier, up from 39%" },
   { value: "13,500", label: "recipes you can search in my Recipe App" },
 ];

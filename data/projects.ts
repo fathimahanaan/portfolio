@@ -60,6 +60,47 @@ export const projects: Project[] = [
     ]
   },
   {
+    id: "konikkara",
+    name: "Konikkara Jewellery UAE",
+    kind: "Client work at Tron Digital, live now",
+    summary: "A website for Konikkara Jewellery, a Kerala jewellery company in Dubai. I built it in React for a Tron Digital client, and it is live now.",
+    home: "A **live website** for a Kerala jewellery company in Dubai. I built it in React for a Tron Digital client, with a contact form that sends messages straight to WhatsApp.",
+    tags: [
+      "React",
+      "Vite",
+      "JavaScript"
+    ],
+    facts: [
+      {
+        label: "My role",
+        value: "React developer"
+      },
+      {
+        label: "Where",
+        value: "Tron Digital, client project"
+      },
+      {
+        label: "Status",
+        value: "Live"
+      }
+    ],
+    built: [
+      "A one-page site with Home, About, Collections and Contact sections",
+      "A contact form that sends the customer's name, email and message straight to WhatsApp",
+      "An Enquiry button and a floating WhatsApp button, so customers can message the shop in one tap",
+      "A menu that folds away on phones, and links to the shop's Instagram and Facebook"
+    ],
+    link: {
+      href: "https://konikkarajewelleryuae.com/",
+      label: "Visit the live site"
+    },
+    skills: [
+      "react",
+      "javascript",
+      "git"
+    ]
+  },
+  {
     id: "marketing",
     name: "AI Digital Marketing Platform",
     kind: "In development",

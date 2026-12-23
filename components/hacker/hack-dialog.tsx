@@ -91,7 +91,7 @@ export default function HackDialog({ ref }: { ref: Ref<HackHandle> }) {
         <div className="px-5 pb-8 pt-6 text-center">
           <Image src="/images/ok-black.webp" alt="" width={300} height={235} className="mx-auto mb-3.5 w-[min(300px,80%)]" />
           <strong className="block text-[clamp(30px,7.5vw,62px)] leading-none tracking-tighter [text-shadow:0_0_30px_#2ee87a99]">ACCESS GRANTED</strong>
-          <p className="mx-auto mb-7 mt-3.5 max-w-[44ch] text-ink">Nice typing. You found 11 projects, 24 tools and a lot of coffee.</p>
+          <p className="mx-auto mb-7 mt-3.5 max-w-[44ch] text-ink">Nice typing. You found 12 projects, 24 tools and a lot of coffee.</p>
           <Link href="/projects" onClick={close} className="hack-btn">
             See my projects
           </Link>

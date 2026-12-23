@@ -6,9 +6,10 @@ import Link from "next/link";
 import { useSite } from "@/components/site-provider";
 import { prefersCalm, wait } from "@/lib/motion";
 import { BedroomCode, heartStars, HotChocolate, SoundMixer, StarHint, StudyTimer, useSounds } from "./activities";
+import { AnimationToggle } from "@/components/motion";
 import Cottage from "./cottage";
 import Outside from "./outside";
-import { Dragon } from "./play/art";
+import { Dragon } from "./dragon";
 import { RoomBack, RoomFront, rooms, type RoomId } from "./rooms";
 import { skies, type SkyId } from "./skies";
 import Weather from "./weather";
@@ -16,27 +17,34 @@ import Weather from "./weather";
 const W = 1600;
 const H = 900;
 
-/** Fits the 1600 by 900 picture to the screen. On phones it zooms in on the middle. */
-function useScale() {
+/**
+ * Fits the 1600 by 900 picture to the screen. On phones it zooms in on the middle.
+ * Outside, a tall phone zooms in a little more, so the house fills the screen instead of leaving it empty below.
+ */
+function useScale(outside: boolean) {
   const [size, setSize] = useState({ scale: 0.8, height: 720, wide: true });
   useEffect(() => {
     const fit = () => {
       const w = document.documentElement.clientWidth;
+      const h = window.innerHeight;
       const wide = w >= 900;
-      const scale = wide ? Math.max(w / W, window.innerHeight / H) : Math.max(Math.min(w / 780, (window.innerHeight * 0.6) / H), w / W);
-      setSize({ scale, height: wide ? window.innerHeight : H * scale, wide });
+      const inside = Math.max(Math.min(w / 780, (h * 0.6) / H), w / W);
+      // The whole house is about 560 wide in the picture, so keep at least 640 of it on screen.
+      const front = Math.max(inside, Math.min(w / 640, (h - 230) / H));
+      const scale = wide ? Math.max(w / W, h / H) : outside ? front : inside;
+      setSize({ scale, height: wide ? h : H * scale, wide });
     };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
-  }, []);
+  }, [outside]);
   return size;
 }
 
 export default function House() {
   const { outfit, dark, nextMood } = useSite();
-  const { scale, height } = useScale();
   const [place, setPlace] = useState<"outside" | "opening" | RoomId>("outside");
+  const { scale, height } = useScale(place === "outside" || place === "opening");
   const [skyId, setSkyId] = useState<SkyId>("snow");
   const [books, setBooks] = useState(0);
   const [stars, setStars] = useState<number[]>([]);
@@ -177,12 +185,12 @@ export default function House() {
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2.5 bg-linear-to-b from-[#14153bcc] to-transparent p-4 pb-12 sm:p-6 sm:pb-16">
-          <Link href="/" className="pointer-events-auto inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-[#14153b99] px-4 sm:px-5 font-bold backdrop-blur-sm hover:bg-[#14153be6]">
-            &lsaquo; Leave
-          </Link>
-          <Link href="/house/play" className="pointer-events-auto mr-auto inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-[#ffd769] px-4 sm:px-5 font-bold text-[#352b47] shadow-lg transition-transform hover:-translate-y-0.5">
-            Play games
-          </Link>
+          <div className="mr-auto flex flex-col items-start gap-2 sm:flex-row sm:gap-2.5">
+            <Link href="/" className="pointer-events-auto inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-[#14153b99] px-4 sm:px-5 font-bold backdrop-blur-sm hover:bg-[#14153be6]">
+              &lsaquo; Leave
+            </Link>
+            <AnimationToggle className="pointer-events-auto inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-[#14153b99] px-4 text-[15px] font-bold backdrop-blur-sm hover:bg-[#14153be6] sm:px-5 sm:text-base" />
+          </div>
           <h1 ref={heading} tabIndex={-1} className="text-right font-brush text-[clamp(30px,5vw,64px)] leading-none outline-none [text-shadow:0_3px_16px_#14153b]">
             {room ? room.label : "Dream house"}
           </h1>
