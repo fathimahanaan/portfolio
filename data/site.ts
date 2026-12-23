@@ -1,7 +1,7 @@
 export const site = {
   name: "Hanaan",
   fullName: "Fathima Hanaan",
-  title: "Developer | Software & AI",
+  title: "Engineer | Software & AI",
   description:
     "Fathima Hanaan is a developer based in Northern Ireland, building scalable software, SaaS products and AI-powered applications.",
   intro:
@@ -11,7 +11,7 @@ export const site = {
   email: "hanaanfh764@icloud.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/fathima-hanaan-fh/" },
-    { label: "GitHub", href: "https://github.com/fathimahanaan" },
+    { label: "GitHub", href: "https://github.com/fathimahanaan", note: "more active" },
     { label: "Instagram", href: "https://instagram.com/fathimahanaan" },
   ],
 };
@@ -73,6 +73,10 @@ export const story = [
     when: "2026 to Present",
     what: "Developing an AI-powered digital marketing SaaS platform, combining software architecture, artificial intelligence and intelligent automation",
   },
+  {
+  when: "2022 to Present",
+  what: "Part-time Assistant Chef and Customer Service Assistant at Pizza Club",
+},
   {
     when: "2024 to 2025",
     what: "Full Stack Software Developer at Tron Digital, gaining a year of industry experience",

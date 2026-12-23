@@ -185,8 +185,14 @@ export default function HackerHome() {
             </div>
             <div className="mt-3.5 flex flex-wrap gap-x-6">
               {site.links.map((link) => (
-                <a key={link.label} href={link.href} className="inline-flex min-h-11 items-center underline underline-offset-5">
-                  {link.label}
+                <a key={link.label} href={link.href} className="group inline-flex min-h-11 items-center gap-2">
+                  <span className="underline underline-offset-5 group-hover:text-mist">{link.label}</span>
+                  {"note" in link && (
+                    <span className="inline-flex items-center gap-1.5 border border-neon/60 px-2 py-0.5 text-xs font-bold text-neon">
+                      <span aria-hidden="true" className="size-1.5 animate-dot rounded-full bg-neon" />
+                      {link.note}
+                    </span>
+                  )}
                 </a>
               ))}
             </div>

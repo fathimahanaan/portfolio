@@ -26,8 +26,14 @@ export default function Contact() {
           </div>
           <div className="mt-5 flex flex-wrap gap-x-6">
             {site.links.map((link) => (
-              <a key={link.label} href={link.href} className="inline-flex min-h-11 items-center font-bold underline underline-offset-5">
-                {link.label}
+              <a key={link.label} href={link.href} className="group inline-flex min-h-11 items-center gap-2 font-bold">
+                <span className="underline underline-offset-5 group-hover:text-rose">{link.label}</span>
+                {"note" in link && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-0.5 text-xs font-bold text-c4 shadow-sm">
+                    <span aria-hidden="true" className="size-2 animate-dot rounded-full bg-c4" />
+                    {link.note}
+                  </span>
+                )}
               </a>
             ))}
           </div>
