@@ -53,28 +53,28 @@ const topics: Topic[] = [
     words: ["project", "projects", "built", "build", "builds", "portfolio", "work"],
     answer: {
       text: "She has twelve projects here, including live websites for a boutique and a jewellery company, an AI marketing platform and her dissertation, a carbon emission tracker with prediction.",
-      actions: [{ label: "All her projects", href: "/projects/" }, { label: "Her dissertation", href: "/projects/carbon/" }],
+      actions: [{ label: "All her projects", href: "/projects/" }, { label: "Her dissertation", href: "/projects/#carbon" }],
     },
   },
   {
     words: ["study", "studied", "degree", "university", "education", "graduate", "grade"],
     answer: {
       text: "Hanaan has a First Class BSc (Hons) in Computing Science from Ulster University (2022 to 2026), with a Distinction in Professional Practice for her placement year.",
-      actions: [{ label: "Her dissertation", href: "/projects/carbon/" }],
+      actions: [{ label: "Her dissertation", href: "/projects/#carbon" }],
     },
   },
   {
     words: ["experience", "worked", "tron", "company", "placement"],
     answer: {
       text: "She worked as a Full Stack Software Developer at Tron Digital in Kerala from 2024 to 2025, with React, Node.js, Express and MongoDB. Since 2026 she has been building an AI digital marketing platform.",
-      actions: [{ label: "E-Learning Platform", href: "/projects/elearning/" }],
+      actions: [{ label: "E-Learning Platform", href: "/projects/#elearning" }],
     },
   },
   {
     words: ["ai", "machine learning", "deep learning", "ml"],
     answer: {
       text: "Hanaan trained a food photo classifier from 39% to 88% accuracy, used linear regression in her dissertation, and is learning how LLMs work. She is still growing her AI experience.",
-      actions: [{ label: "Food Photo Classifier", href: "/projects/food/" }, { label: "LLM from Scratch", href: "/projects/llm/" }],
+      actions: [{ label: "Food Photo Classifier", href: "/projects/#food" }, { label: "LLM from Scratch", href: "/projects/#llm" }],
     },
   },
   {
@@ -102,7 +102,7 @@ const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const has = (question: string, word: string) =>
   new RegExp(`(^|[^a-z0-9])${escape(word.toLowerCase())}($|[^a-z0-9])`).test(question);
 
-const projectPage = (p: Project): Action => ({ label: p.name, href: `/projects/${p.id}/` });
+const projectPage = (p: Project): Action => (p.link ? { label: `Visit ${p.name}`, href: p.link.href } : { label: p.name, href: `/projects/#${p.id}` });
 const skillPage = (s: Skill): Action => ({ label: `${s.name} page`, href: `/skills/${s.id}/` });
 
 /** Finds the best ready answer. There is no AI here and nothing leaves the visitor's browser. */

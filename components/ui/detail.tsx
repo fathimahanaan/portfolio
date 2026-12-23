@@ -73,17 +73,22 @@ export function ProjectCards({ projects }: { projects: Project[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {projects.map((project) => (
-        <Link
+        <article
           key={project.id}
-          href={`/projects/${project.id}`}
-          className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-3.5 rounded-[20px] border border-line bg-card p-3.5 text-[15px] leading-normal transition hover:-translate-y-0.5 hover:border-accent min-[480px]:grid-cols-[92px_minmax(0,1fr)] min-[480px]:items-center min-[480px]:gap-4 md:grid-cols-[130px_minmax(0,1fr)]"
+          id={project.id}
+          className="grid scroll-mt-6 grid-cols-[72px_minmax(0,1fr)] items-start gap-3.5 rounded-[20px] border border-line bg-card p-3.5 text-[15px] leading-normal transition target:border-accent target:ring-2 target:ring-accent/40 min-[480px]:grid-cols-[92px_minmax(0,1fr)] min-[480px]:items-center min-[480px]:gap-4 md:grid-cols-[130px_minmax(0,1fr)]"
         >
           <ProjectPicture id={project.id} className="mt-1 rounded-[14px] p-1.5 [&_svg]:h-[50px] min-[480px]:mt-0 min-[480px]:p-2 min-[480px]:[&_svg]:h-[62px] md:[&_svg]:h-[84px]" />
-          <span>
-            <b className="mb-0.5 block text-[17px] leading-snug text-accent min-[480px]:mb-0 min-[480px]:text-lg min-[480px]:leading-normal">{project.name}</b>
-            <span className="text-soft">{project.summary}</span>
-          </span>
-        </Link>
+          <div>
+            <h3 className="mb-0.5 text-[17px] font-bold leading-snug text-accent min-[480px]:mb-0 min-[480px]:text-lg min-[480px]:leading-normal">{project.name}</h3>
+            <p className="text-soft">{project.summary}</p>
+            {project.link && (
+              <a href={project.link.href} className="inline-flex min-h-11 items-center font-bold text-c1 underline underline-offset-5">
+                {project.link.label}
+              </a>
+            )}
+          </div>
+        </article>
       ))}
     </div>
   );

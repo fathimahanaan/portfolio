@@ -69,7 +69,7 @@ export default function Chat() {
   );
 
   return (
-    <div className="fixed bottom-3 right-3 z-[60] sm:bottom-5 sm:right-5">
+    <div className="fixed bottom-3 left-3 z-[60] sm:bottom-5 sm:left-5">
       {!open && (
         <button
           ref={opener}

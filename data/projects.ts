@@ -502,7 +502,6 @@ export const projects: Project[] = [
   }
 ];
 
-export const getProject = (id: string) => projects.find((project) => project.id === id);
 
 export const projectsUsing = (skill: string) =>
   projects.filter((project) => (project.skills as string[]).includes(skill));

@@ -34,7 +34,7 @@ export default function Terminal({ onHack }: { onHack: () => void }) {
       { text: "A year building full stack apps at Tron Digital with React, Node.js, Express and MongoDB. My final-year dissertation was a carbon emission tracker with prediction, built in MERN. Now building an AI digital marketing platform." },
       { text: "Offline: gaming, cooking, styling, skateboarding and travelling." },
     ],
-    projects: () => [...projects.map((p) => ({ text: p.name, href: `/projects/${p.id}` }))],
+    projects: () => [...projects.map((p) => ({ text: p.name, href: `/projects/#${p.id}` }))],
     skills: () => [
       { text: "JavaScript, TypeScript, Python, Java, React, Angular, Next.js, Node.js, MongoDB, Azure, and some Wireshark and Kali Linux." },
       { text: "See them all", href: "/skills" },

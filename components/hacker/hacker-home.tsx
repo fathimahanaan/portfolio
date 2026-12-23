@@ -135,7 +135,7 @@ export default function HackerHome() {
           <ul className="mt-8 border-t border-line">
             {projects.map((project) => (
               <li key={project.id} className="border-b border-line">
-                <Link href={`/projects/${project.id}`} className="group flex flex-col justify-between gap-x-4 px-1 py-4 hover:text-mist sm:flex-row sm:items-baseline">
+                <Link href={`/projects/#${project.id}`} className="group flex flex-col justify-between gap-x-4 px-1 py-4 hover:text-mist sm:flex-row sm:items-baseline">
                   <b className="text-[clamp(18px,2.4vw,24px)]">
                     <span aria-hidden="true" className="inline-block w-[1.4em] text-neon">&gt;</span>
                     <span className="underline-offset-6 group-hover:underline">{project.name.toLowerCase().replaceAll(" ", "-")}</span>

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "My projects", description: "Twelve p
 export default function ProjectsPage() {
   return (
     <main>
-      <PageHead kind="What I have built" title="My projects" summary="Twelve projects, from live client work to AI. Tap one to see what I built." />
+      <PageHead kind="What I have built" title="My projects" summary="Twelve projects, from live client work to AI." />
       <PageBody>
         <ProjectCards projects={projects} />
         <PageFoot all={{ href: "/skills", label: "All my skills" }} />
